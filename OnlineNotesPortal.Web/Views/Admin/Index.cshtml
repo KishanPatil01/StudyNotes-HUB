@@ -1,0 +1,98 @@
+﻿@model IEnumerable<OnlineNotesPortal.Core.Models.Note>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-semibold mb-0">
+            <i class="bi bi-speedometer2 text-primary"></i> Admin Dashboard
+        </h2>
+        <span class="text-muted small">Total Notes: @Model.Count()</span>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded-3">
+        <table class="table align-middle table-hover custom-table">
+            <thead class="table-header">
+                <tr>
+                    <th>Title</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Uploaded On</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var note in Model)
+                {
+                    <tr>
+                        <td>@note.Title</td>
+                        <td>@note.Subject</td>
+
+                        <td>
+                            @if (note.Status == OnlineNotesPortal.Core.Enums.NoteStatus.Approved)
+                            {
+                                <span class="status-badge approved">
+                                    <i class="bi bi-check-circle-fill me-1"></i> Approved
+                                </span>
+                            }
+                            else if (note.Status == OnlineNotesPortal.Core.Enums.NoteStatus.Rejected)
+                            {
+                                <span class="status-badge rejected">
+                                    <i class="bi bi-x-circle-fill me-1"></i> Rejected
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="status-badge pending">
+                                    <i class="bi bi-hourglass-split me-1"></i> Pending
+                                </span>
+                            }
+                        </td>
+
+                        <td>@note.UploadedAt.ToString("dd MMM yyyy")</td>
+
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-controller="Notes" asp-action="Details" asp-route-id="@note.Id"
+                                   class="btn btn-outline-info" title="View Details">
+                                    <i class="bi bi-info-circle"></i>
+                                </a>
+
+
+                                @if (note.Status != OnlineNotesPortal.Core.Enums.NoteStatus.Approved)
+                                {
+                                    <form asp-action="Approve" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@note.Id" />
+                                        <button type="submit" class="btn btn-outline-success" title="Approve">
+                                            <i class="bi bi-check-lg"></i>
+                                        </button>
+                                    </form>
+                                }
+
+                                @if (note.Status != OnlineNotesPortal.Core.Enums.NoteStatus.Rejected)
+                                {
+                                    <form asp-action="Reject" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@note.Id" />
+                                        <button type="submit" class="btn btn-outline-warning text-dark" title="Reject">
+                                            <i class="bi bi-x-lg"></i>
+                                        </button>
+                                    </form>
+                                }
+
+                                <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Delete this note permanently?');">
+                                    <input type="hidden" name="id" value="@note.Id" />
+                                    <button type="submit" class="btn btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+

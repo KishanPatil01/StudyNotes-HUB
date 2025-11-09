@@ -1,0 +1,71 @@
+﻿@model IEnumerable<OnlineNotesPortal.Core.Models.Note>
+
+<h2 class="mt-4 mb-3">Notes Library</h2>
+@if (ViewBag.SelectedCategory != null)
+{
+    <div class="alert alert-secondary text-center small py-2">
+        Showing notes for: <strong>@ViewBag.SelectedCategory</strong>
+    </div>
+}
+
+
+<table class="table table-bordered table-striped mt-3 mb-5">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Uploaded At</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <td>@n.Title</td>
+                <td>@n.Subject</td>
+                <td>@n.Status</td>
+                <td>@n.UploadedAt.ToShortDateString()</td>
+                <td><a class="btn btn-primary btn-sm" asp-action="Details" asp-route-id="@n.Id">View</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* For card UI *@
+@* @model IEnumerable<OnlineNotesPortal.Core.Models.Note>
+@{
+    ViewData["Title"] = "All Notes";
+}
+
+<div class="container py-4">
+    <h2 class="fw-semibold mb-4 text-primary"><i class="bi bi-journal-text me-2"></i>Available Notes</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning text-center">No notes available yet. Check back soon!</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var note in Model)
+            {
+                <div class="col-md-4 col-lg-3">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-dark">@note.Title</h5>
+                            <p class="card-text text-muted small">@note.Subject</p>
+                            <p class="text-muted small">@note.Description</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="@note.FilePath" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div> *@

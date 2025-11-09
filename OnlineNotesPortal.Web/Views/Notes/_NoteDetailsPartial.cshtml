@@ -1,0 +1,41 @@
+﻿@* @model OnlineNotesPortal.Core.Models.Note
+
+<dl class="row">
+    <dt class="col-sm-3 text-muted">Title:</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3 text-muted">Subject:</dt>
+    <dd class="col-sm-9">@Model.Subject</dd>
+
+    <dt class="col-sm-3 text-muted">Description:</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+
+    <dt class="col-sm-3 text-muted">Uploaded By:</dt>
+    <dd class="col-sm-9">@Model.UploadedByUser?.FullName ?? "Unknown"</dd>
+
+    <dt class="col-sm-3 text-muted">Status:</dt>
+    <dd class="col-sm-9">
+        @if (Model.Status == OnlineNotesPortal.Core.Enums.NoteStatus.Approved)
+        {
+            <span class="badge bg-success">Approved</span>
+        }
+        else if (Model.Status == OnlineNotesPortal.Core.Enums.NoteStatus.Rejected)
+        {
+            <span class="badge bg-danger">Rejected</span>
+        }
+        else
+        {
+            <span class="badge bg-warning text-dark">Pending</span>
+        }
+    </dd>
+
+    <dt class="col-sm-3 text-muted">Uploaded On:</dt>
+    <dd class="col-sm-9">@Model.UploadedAt.ToString("dd MMM yyyy hh:mm tt")</dd>
+
+    <dt class="col-sm-3 text-muted">File:</dt>
+    <dd class="col-sm-9">
+        <a href="@Model.FilePath" target="_blank" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-box-arrow-up-right"></i> View File
+        </a>
+    </dd>
+</dl> *@

@@ -1,0 +1,55 @@
+﻿@model OnlineNotesPortal.Core.Models.Note
+
+@{
+    ViewData["Title"] = "Note Details";
+}
+
+<div class="note-details-page d-flex align-items-center justify-content-center">
+    <div class="note-details-card shadow-sm rounded-4">
+        <div class="note-header d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-semibold mb-0 text-dark">
+                <i class="bi bi-journal-text me-2 text-secondary"></i>@Model.Title
+            </h5>
+            <span class="small text-muted">@Model.UploadedAt.ToString("dd MMM yyyy")</span>
+        </div>
+
+        <div class="note-body">
+            <div class="mb-3">
+                <label class="text-muted small">Subject</label>
+                <div class="fw-medium">@Model.Subject</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted small">Description</label>
+                <div class="text-secondary small">
+                    @(string.IsNullOrEmpty(Model.Description) ? "No description provided." : Model.Description)
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted small">Status</label><br />
+                @if (Model.Status == OnlineNotesPortal.Core.Enums.NoteStatus.Approved)
+                {
+                    <span class="status-badge approved"><i class="bi bi-check2-circle me-1"></i>Approved</span>
+                }
+                else if (Model.Status == OnlineNotesPortal.Core.Enums.NoteStatus.Rejected)
+                {
+                    <span class="status-badge rejected"><i class="bi bi-x-circle me-1"></i>Rejected</span>
+                }
+                else
+                {
+                    <span class="status-badge pending"><i class="bi bi-hourglass-split me-1"></i>Pending</span>
+                }
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="@Model.FilePath" target="_blank" class="btn btn-dark btn-sm px-4 me-2">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> View File
+                </a>
+                <a href="javascript:history.back()" class="btn btn-outline-dark btn-sm px-4">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

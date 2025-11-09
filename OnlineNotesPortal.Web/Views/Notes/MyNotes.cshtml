@@ -1,0 +1,32 @@
+﻿@model IEnumerable<OnlineNotesPortal.Core.Models.Note>
+
+<h2 class="mt-3">📚 My Uploaded Notes</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">You haven’t uploaded any notes yet.</div>
+}
+else
+{
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Uploaded On</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var note in Model)
+            {
+                <tr>
+                    <td>@note.Title</td>
+                    <td>@note.Subject</td>
+                    <td>@note.Status</td>
+                    <td>@note.UploadedAt.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
